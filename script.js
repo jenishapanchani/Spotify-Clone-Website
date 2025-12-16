@@ -67,22 +67,6 @@ const makeAllPlays = ()=>{
 
 }
 
-Array.from(document.getElementsByClassName("songitemplay")).forEach((element)=>{
-    element.addEventListener('click',(e)=>{
-        makeAllPlays(); 
-        let songIndex = parseInt(e.target.id);      
-        e.target.classList.remove('fa-play-circle');
-        e.target.classList.add('fa-pause-circle');
-        audioElement.src =`songs/${songIndex+1}.mp3`;
-        masterSongName.innerText=songs[songIndex].songName;
-        audioElement.currentTime=0;
-        audioElement.play();
-        gif.style.opacity=1;
-         masterplay.classList.remove('fa-play-circle');
-        masterplay.classList.add('fa-pause-circle');
-    })
-})
-
 document.getElementById("next").addEventListener('click',()=>{
     if(songIndex>=9)
     {
@@ -91,7 +75,7 @@ document.getElementById("next").addEventListener('click',()=>{
     else{
         songIndex += 1;
     }
-    audioElement.src =`songs/${songIndex+1}.mp3`;
+    audioElement.src = songs[songIndex].filePath;
     masterSongName.innerText=songs[songIndex].songName;
     audioElement.currentTime=0;
     audioElement.play();
@@ -108,7 +92,7 @@ document.getElementById("previous").addEventListener('click',()=>{
     else{
         songIndex -= 1;
     }
-    audioElement.src =`songs/${songIndex+1}.mp3`;
+    audioElement.src = songs[songIndex].filePath;
     masterSongName.innerText=songs[songIndex].songName;
     audioElement.currentTime=0;
     audioElement.play();
@@ -117,3 +101,21 @@ document.getElementById("previous").addEventListener('click',()=>{
     masterplay.classList.add('fa-pause-circle');
 })
 
+
+//SONG LIST PLAY
+Array.from(document.getElementsByClassName("songitemplay")).forEach((element)=>{
+    element.addEventListener('click',(e)=>{
+        makeAllPlays();
+
+        songIndex = parseInt(e.target.id); // ✅ global update
+
+        audioElement.src = songs[songIndex].filePath;
+        masterSongName.innerText = songs[songIndex].songName;
+        audioElement.currentTime = 0;
+        audioElement.play();
+
+        e.target.classList.replace('fa-play-circle','fa-pause-circle');
+        gif.style.opacity = 1;
+        masterplay.classList.replace('fa-play-circle','fa-pause-circle');
+    });
+});

@@ -3,6 +3,8 @@
 
 body{
     background-color: antiquewhite;
+    user-select: none;
+
 }
 
 *{
@@ -115,4 +117,34 @@ nav ul li{
 .songinfo img{
     opacity: 0;
     transition: opacity 0.4s ease-in;
+}
+
+/* responsive media query code for max width 900px*/
+@media screen and (max-width: 900px){
+    body{
+        background-color: red;
+        user-select: none;
+    }
+
+    h1{
+        font-size: 27px;
+        display: flex;
+        justify-content:center;
+    }
+
+    span{
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content:space-between;
+    }
+
+    span i{
+       padding-left: 8px;
+    } 
+
+   .songinfo {
+        margin-top: 80px;
+        left: 60px;
+    }
 }
